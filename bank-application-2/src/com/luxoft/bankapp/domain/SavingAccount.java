@@ -27,6 +27,16 @@ public class SavingAccount extends AbstractAccount {
 	}
 	
 	@Override
+	public SavingAccount clone() {
+		SavingAccount copy = (SavingAccount) super.clone();
+		// deep copy: Currency is mutable, so the copy gets its own instance
+		if (currency != null) {
+			copy.currency = currency.clone();
+		}
+		return copy;
+	}
+
+	@Override
 	public String toString() {
 		Formatter fmt = new Formatter(Locale.US);
 		String stringAccount = fmt.format("Saving account %d, balance: %.2f", getId(), balance).toString(); 

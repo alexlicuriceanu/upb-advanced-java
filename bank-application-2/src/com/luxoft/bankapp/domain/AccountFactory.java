@@ -1,4 +1,14 @@
 package com.luxoft.bankapp.domain;
+
+/**
+ * Static factory for creating bank accounts.
+ * <p>
+ * Callers ask for a saving or checking account through descriptive method
+ * names instead of calling the account constructors directly. The generic
+ * {@link #createAccount(String, int, double, double)} method picks the
+ * account class from a type code ("s" for saving, "c" for checking), the
+ * same codes used in files/clients.txt.
+ */
 public final class AccountFactory {
 
 	public static final String SAVING_ACCOUNT_CODE = "s";
@@ -24,6 +34,13 @@ public final class AccountFactory {
 		return new CheckingAccount(id, balance, overdraft, currency);
 	}
 
+	/**
+	 * Creates an account of the type given by its code.
+	 *
+	 * @param accountType "s" for a saving account, "c" for a checking account
+	 * @param overdraft   used for checking accounts only; ignored for saving accounts
+	 * @throws IllegalArgumentException if the type code is null or unknown
+	 */
 	public static Account createAccount(String accountType, int id, double balance, double overdraft) {
 		if (SAVING_ACCOUNT_CODE.equals(accountType)) {
 			return createSavingAccount(id, balance);

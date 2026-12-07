@@ -5,7 +5,7 @@ import java.io.Serializable;
 import com.luxoft.bankapp.exceptions.NotEnoughFundsException;
 import com.luxoft.bankapp.utils.Params;
 
-public abstract class AbstractAccount implements Account, Serializable {
+public abstract class AbstractAccount implements Account, Serializable, Cloneable {
 	
 	private static final long serialVersionUID = -2272551373694344386L;
 	
@@ -100,6 +100,23 @@ public abstract class AbstractAccount implements Account, Serializable {
 		return true;
 	}
 	
+	/**
+	 * Returns a copy of this account. The copy has the same id, type and balance,
+	 * but changing it does not affect the original.
+	 * <p>
+	 * Overridden with a public method and a covariant return type, so callers
+	 * get an AbstractAccount and do not have to catch CloneNotSupportedException.
+	 */
+	@Override
+	public AbstractAccount clone() {
+		try {
+			return (AbstractAccount) super.clone();
+		} catch (CloneNotSupportedException e) {
+			// cannot happen: AbstractAccount implements Cloneable
+			throw new AssertionError(e);
+		}
+	}
+
 	public static Account parse(Params params) {
 
         switch (params.get("accountType")){
