@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/bank-application-1/ai/ai.iml" filepath="$PROJECT_DIR$/bank-application-1/ai/ai.iml" />
+      <module fileurl="file://$PROJECT_DIR$/bank-application-2/bank-application-2.iml" filepath="$PROJECT_DIR$/bank-application-2/bank-application-2.iml" />
+      <module fileurl="file://$PROJECT_DIR$/bank-application-1/manual/manual.iml" filepath="$PROJECT_DIR$/bank-application-1/manual/manual.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/upb-advanced-java.iml" filepath="$PROJECT_DIR$/.idea/upb-advanced-java.iml" />
+    </modules>
+  </component>
+</project>
