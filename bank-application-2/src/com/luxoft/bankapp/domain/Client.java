@@ -4,6 +4,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -12,12 +13,12 @@ import com.luxoft.bankapp.utils.Params;
 public class Client implements Serializable {
 		
 	private static final long serialVersionUID = -6343841891631428291L;
-	private String name;
-	private Gender gender;
+	private final String name;
+	private final Gender gender;
 	private String phoneAreaCode;
 	private String phoneNumber;
 	
-	private Set<Account> accounts = new HashSet<Account>();
+	private final Set<Account> accounts = new HashSet<Account>();
 	private String city;
 
 	public Client(String name, Gender gender) {
@@ -38,12 +39,20 @@ public class Client implements Serializable {
 		this(name, gender, new Account[]{account});
 	}
 	
+	/**
+	 * Returns a read-only view of the client's accounts.
+	 */
 	public Set<Account> getAccounts() {
-		return accounts;
+		return Collections.unmodifiableSet(accounts);
 	}
 	
+	/**
+	 * Replaces the client's accounts with a copy of the given ones, so later
+	 * changes to the caller's set do not affect the client.
+	 */
 	public void setAccounts(Set<Account> accounts) {
-		this.accounts = accounts;
+		this.accounts.clear();
+		this.accounts.addAll(accounts);
 	}
 	
 	public String getName() {

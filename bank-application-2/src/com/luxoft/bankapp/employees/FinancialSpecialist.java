@@ -10,9 +10,9 @@ public class FinancialSpecialist extends AbstractSpecialist {
 			decision = true;
 		}
 		
-		if (null != this.nextSpecialist && decision) {
+		if (null != getNextSpecialist() && decision) {
 			System.out.format("Approved at the %s level, passing to next specialist%n", this.getClass().getSimpleName());
-			return this.nextSpecialist.makeDecision(amount, creditRate, clientSalary, propertyGuarantee);
+			return getNextSpecialist().makeDecision(amount, creditRate, clientSalary, propertyGuarantee);
 		}
 		
         printFinalDecision(decision);

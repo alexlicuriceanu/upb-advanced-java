@@ -19,7 +19,7 @@ import com.luxoft.bankapp.domain.Client;
 
 public class BankReport {
 
-	private Bank bank;
+	private final Bank bank;
 
 	public BankReport(Bank bank) {
 		this.bank = bank;

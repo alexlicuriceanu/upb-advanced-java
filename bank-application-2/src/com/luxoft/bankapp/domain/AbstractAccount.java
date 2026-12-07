@@ -5,29 +5,30 @@ import java.io.Serializable;
 import com.luxoft.bankapp.exceptions.NotEnoughFundsException;
 import com.luxoft.bankapp.utils.Params;
 
+/**
+ * Base class of the account hierarchy.
+ * <p>
+ * Holds what every account has (id, balance, currency) and the deposit and
+ * withdraw logic. How much can be withdrawn is the one thing that differs
+ * between account kinds, so each subclass supplies it through
+ * {@link #maximumAmountToWithdraw()}: there is no type field to switch on.
+ */
 public abstract class AbstractAccount implements Account, Serializable, Cloneable {
-	
-	private static final long serialVersionUID = -2272551373694344386L;
-	
-	public static final int SAVING_ACCOUNT_TYPE = 1;
-	public static final int CHECKING_ACCOUNT_TYPE = 2;
-	
-	private int id;
-	private int type;
 
-	public double balance;
-	
-	public AbstractAccount(int id, double amount) {
+	private static final long serialVersionUID = -2272551373694344386L;
+
+	private final int id;
+	private double balance;
+	private Currency currency;
+
+	protected AbstractAccount(int id, double amount) {
+		this(id, amount, null);
+	}
+
+	protected AbstractAccount(int id, double amount, Currency currency) {
 		this.id = id;
 		this.balance = amount;
-	}
-	
-	public int getType() {
-		return type;
-	}
-
-	public void setType(int type) {
-		this.type = type;
+		this.currency = currency;
 	}
 
 	@Override
@@ -43,25 +44,19 @@ public abstract class AbstractAccount implements Account, Serializable, Cloneabl
 		if (amount < 0) {
 			throw new IllegalArgumentException("Cannot withdraw a negative amount");
 		}
-		
+
 		if (amount > maximumAmountToWithdraw()) {
 			throw new NotEnoughFundsException(id, balance, amount, "Requested amount exceeds the maximum amount to withdraw");
 		}
-		
+
 		this.balance -= amount;
 	}
-	
-	public double maximumAmountToWithdraw(){
-		switch (type) {
-		   case SAVING_ACCOUNT_TYPE:
-			   return balance;
-		   case CHECKING_ACCOUNT_TYPE:
-			   CheckingAccount checkingAccount = (CheckingAccount)this;
-			  return checkingAccount.balance + checkingAccount.overdraft;
-		}
-		
-        return 0;
-    }
+
+	/**
+	 * Each kind of account decides how much can be withdrawn from it.
+	 */
+	@Override
+	public abstract double maximumAmountToWithdraw();
 
 	@Override
 	public int getId() {
@@ -72,12 +67,16 @@ public abstract class AbstractAccount implements Account, Serializable, Cloneabl
 	public double getBalance() {
 		return balance;
 	}
-	
+
+	public Currency getCurrency() {
+		return currency;
+	}
+
 	@Override
     public long decimalValue(){
         return Math.round(balance);
     }
-	
+
 	@Override
 	public int hashCode() {
 		final int prime = 31;
@@ -99,9 +98,9 @@ public abstract class AbstractAccount implements Account, Serializable, Cloneabl
 			return false;
 		return true;
 	}
-	
+
 	/**
-	 * Returns a copy of this account. The copy has the same id, type and balance,
+	 * Returns a copy of this account. The copy has the same id and balance,
 	 * but changing it does not affect the original.
 	 * <p>
 	 * Overridden with a public method and a covariant return type, so callers
@@ -110,7 +109,12 @@ public abstract class AbstractAccount implements Account, Serializable, Cloneabl
 	@Override
 	public AbstractAccount clone() {
 		try {
-			return (AbstractAccount) super.clone();
+			AbstractAccount copy = (AbstractAccount) super.clone();
+			// deep copy: Currency is mutable, so the copy gets its own instance
+			if (currency != null) {
+				copy.currency = currency.clone();
+			}
+			return copy;
 		} catch (CloneNotSupportedException e) {
 			// cannot happen: AbstractAccount implements Cloneable
 			throw new AssertionError(e);

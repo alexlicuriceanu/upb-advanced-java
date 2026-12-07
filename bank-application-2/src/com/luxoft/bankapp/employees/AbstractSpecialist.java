@@ -6,11 +6,15 @@ public abstract class AbstractSpecialist extends BankEmployee {
 	private static final double OTHER_COMISSION = 0.005;
 	private static final double PROPERTY_GUARANTEE_COMISSION = 0.002;
 	//next element in chain or responsibility 
-	protected AbstractSpecialist nextSpecialist; 
+	private AbstractSpecialist nextSpecialist; 
 	
 	public void setNextSpecialist(AbstractSpecialist nextSpecialist){ 
 		this.nextSpecialist = nextSpecialist; 
 	} 
+	
+	protected AbstractSpecialist getNextSpecialist() {
+		return nextSpecialist;
+	}
 	
 	public void printFinalDecision(boolean decision) {
 		if (decision) {

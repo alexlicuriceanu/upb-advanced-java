@@ -4,9 +4,9 @@ import com.luxoft.bankapp.domain.Department;
 
 public class BankEmployee {
 
-	public String name; 
-	public Department department; 
-	public int salary; 
+	private String name; 
+	private Department department; 
+	private int salary; 
 	
 	public BankEmployee() {
 		
@@ -18,8 +18,16 @@ public class BankEmployee {
 		this.salary = salary; 
 	}
 	
+	public String getName() {
+		return name;
+	}
+	
 	public Department getDepartment() {
 		return department;
+	}
+	
+	public int getSalary() {
+		return salary;
 	}
 	
 }

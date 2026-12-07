@@ -9,7 +9,6 @@ import java.lang.reflect.Modifier;
 
 import org.junit.Test;
 
-import com.luxoft.bankapp.domain.AbstractAccount;
 import com.luxoft.bankapp.domain.Account;
 import com.luxoft.bankapp.domain.AccountFactory;
 import com.luxoft.bankapp.domain.CheckingAccount;
@@ -25,7 +24,6 @@ public class Test10 {
 
 		assertEquals(1, account.getId());
 		assertEquals(1000.0, account.getBalance(), 0);
-		assertEquals(AbstractAccount.SAVING_ACCOUNT_TYPE, account.getType());
 		assertEquals(1000.0, account.maximumAmountToWithdraw(), 0);
 		assertNull(account.getCurrency());
 
@@ -50,8 +48,7 @@ public class Test10 {
 
 		assertEquals(2, account.getId());
 		assertEquals(1000.0, account.getBalance(), 0);
-		assertEquals(100.0, account.overdraft, 0);
-		assertEquals(AbstractAccount.CHECKING_ACCOUNT_TYPE, account.getType());
+		assertEquals(100.0, account.getOverdraft(), 0);
 		assertEquals(1100.0, account.maximumAmountToWithdraw(), 0);
 		assertNull(account.getCurrency());
 

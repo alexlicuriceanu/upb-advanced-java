@@ -35,7 +35,6 @@ public class Test11 {
 		assertEquals(original, copy);                  // x.clone().equals(x)
 		assertEquals(1, copy.getId());
 		assertEquals(1000.0, copy.getBalance(), 0);
-		assertEquals(AbstractAccount.SAVING_ACCOUNT_TYPE, copy.getType());
 	}
 
 	@Test
@@ -47,8 +46,7 @@ public class Test11 {
 		assertSame(original.getClass(), copy.getClass());
 		assertEquals(original, copy);
 		assertEquals(500.0, copy.getBalance(), 0);
-		assertEquals(100.0, copy.overdraft, 0);
-		assertEquals(AbstractAccount.CHECKING_ACCOUNT_TYPE, copy.getType());
+		assertEquals(100.0, copy.getOverdraft(), 0);
 	}
 
 	@Test
@@ -57,10 +55,10 @@ public class Test11 {
 		CheckingAccount copy = original.clone();
 
 		copy.deposit(250.0);
-		copy.overdraft = 400.0;
+		copy.setOverdraft(400.0);
 
 		assertEquals(500.0, original.getBalance(), 0);
-		assertEquals(100.0, original.overdraft, 0);
+		assertEquals(100.0, original.getOverdraft(), 0);
 		assertEquals(750.0, copy.getBalance(), 0);
 	}
 
@@ -83,7 +81,6 @@ public class Test11 {
 		AbstractAccount account = AccountCache.cloneAccount(AccountCache.SAVING);
 
 		assertTrue(account instanceof SavingAccount);
-		assertEquals(AbstractAccount.SAVING_ACCOUNT_TYPE, account.getType());
 		assertEquals(0, account.getId());
 		assertEquals(0.0, account.getBalance(), 0);
 		assertEquals(0.0, account.maximumAmountToWithdraw(), 0);
@@ -94,10 +91,9 @@ public class Test11 {
 		AbstractAccount account = AccountCache.cloneAccount(AccountCache.CHECKING);
 
 		assertTrue(account instanceof CheckingAccount);
-		assertEquals(AbstractAccount.CHECKING_ACCOUNT_TYPE, account.getType());
 		assertEquals(0, account.getId());
 		assertEquals(0.0, account.getBalance(), 0);
-		assertEquals(0.0, ((CheckingAccount) account).overdraft, 0);
+		assertEquals(0.0, ((CheckingAccount) account).getOverdraft(), 0);
 		assertEquals(0.0, account.maximumAmountToWithdraw(), 0);
 	}
 
@@ -113,14 +109,14 @@ public class Test11 {
 	public void testChangingAClonedAccountDoesNotChangeThePrototype() throws OverdraftLimitExceededException {
 		CheckingAccount account = (CheckingAccount) AccountCache.cloneAccount(AccountCache.CHECKING);
 		account.deposit(1000.0);
-		account.overdraft = 200.0;
+		account.setOverdraft(200.0);
 		account.withdraw(1100.0);
 		assertEquals(-100.0, account.getBalance(), 0);
 
 		// a fresh clone still has every value at 0
 		CheckingAccount fresh = (CheckingAccount) AccountCache.cloneAccount(AccountCache.CHECKING);
 		assertEquals(0.0, fresh.getBalance(), 0);
-		assertEquals(0.0, fresh.overdraft, 0);
+		assertEquals(0.0, fresh.getOverdraft(), 0);
 	}
 
 	@Test(expected = NotEnoughFundsException.class)
